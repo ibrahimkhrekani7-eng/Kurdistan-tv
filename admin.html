@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPTV Admin Dashboard</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body class="admin-body">
+    <!-- Login Section -->
+    <div id="loginSection" class="admin-login-section">
+        <div class="login-card glass" style="max-width: 400px; margin: 100px auto; padding: 2rem; border-radius: 16px;">
+            <h2 style="margin-bottom: 1.5rem; text-align: center;">Admin Login</h2>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" required>
+            </div>
+            <button class="btn-gold" id="loginBtn" style="width: 100%; justify-content: center;">Login</button>
+            <p id="loginError" class="hidden" style="color: var(--danger); margin-top: 10px; text-align: center;"></p>
+        </div>
+    </div>
+
+    <div class="admin-layout hidden" id="adminLayout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar glass">
+            <div class="sidebar-header">
+                <i data-lucide="layout-dashboard" class="gold-text"></i>
+                <h2>Admin Panel</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active" data-target="dashboard"><i data-lucide="pie-chart"></i> Dashboard</a>
+                <a href="#" class="nav-link" data-target="categories"><i data-lucide="list"></i> Categories</a>
+                <a href="#" class="nav-link" data-target="channels"><i data-lucide="tv"></i> Channels</a>
+                <a href="#" class="nav-link" data-target="slider"><i data-lucide="image"></i> Slider</a>
+                <a href="#" class="nav-link" data-target="notifications"><i data-lucide="bell"></i> Notifications</a>
+                <a href="#" class="nav-link" data-target="ads"><i data-lucide="megaphone"></i> Ads</a>
+                <a href="/" class="nav-link" style="margin-top: auto;"><i data-lucide="external-link"></i> View App</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header glass">
+                <h1>Dashboard Overview</h1>
+            </header>
+
+            <div class="admin-content">
+                <!-- Dashboard View -->
+                <section id="dashboardView" class="admin-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card glass">
+                            <div class="stat-icon"><i data-lucide="tv"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Channels</h3>
+                                <p id="statTotalChannels">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass">
+                            <div class="stat-icon"><i data-lucide="list"></i></div>
+                            <div class="stat-info">
+                                <h3>Categories</h3>
+                                <p id="statTotalCategories">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass">
+                            <div class="stat-icon"><i data-lucide="bell"></i></div>
+                            <div class="stat-info">
+                                <h3>Notifications Sent</h3>
+                                <p id="statTotalNotifs">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Categories View -->
+                <section id="categoriesView" class="admin-section">
+                    <div class="section-header">
+                        <h2>Manage Categories</h2>
+                        <button class="btn-gold" id="addCategoryBtn"><i data-lucide="plus"></i> Add Category</button>
+                    </div>
+                    <div class="table-responsive glass">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Icon</th>
+                                    <th>Name</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categoriesTableBody">
+                                <!-- Categories injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Channels View -->
+                <section id="channelsView" class="admin-section">
+                    <div class="section-header">
+                        <h2>Manage Channels</h2>
+                        <button class="btn-gold" id="addChannelBtn"><i data-lucide="plus"></i> Add Channel</button>
+                    </div>
+                    <div class="table-responsive glass">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Logo</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Stream URL</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="channelsTableBody">
+                                <!-- Channels injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Slider View -->
+                <section id="sliderView" class="admin-section">
+                    <div class="section-header">
+                        <h2>Manage Slider</h2>
+                        <button class="btn-gold" id="addSlideBtn"><i data-lucide="plus"></i> Add Slide</button>
+                    </div>
+                    <div class="slider-grid" id="adminSliderGrid">
+                        <!-- Slides injected via JS -->
+                    </div>
+                </section>
+
+                <!-- Notifications View -->
+                <section id="notificationsView" class="admin-section">
+                    <div class="section-header">
+                        <h2>Send Notification</h2>
+                    </div>
+                    <div class="form-card glass">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" id="notifTitle" placeholder="Notification Title">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea id="notifMessage" rows="4" placeholder="Notification Message"></textarea>
+                        </div>
+                        <button class="btn-gold" id="sendNotifBtn">Send Notification</button>
+                    </div>
+                    <h3 style="margin-top: 2rem;">Recent Notifications</h3>
+                    <div class="list-group glass" id="adminNotifsList">
+                        <!-- Notifications injected via JS -->
+                    </div>
+                </section>
+
+                <!-- Ads View -->
+                <section id="adsView" class="admin-section">
+                    <div class="section-header">
+                        <h2>Manage Ads</h2>
+                    </div>
+                    <div class="form-card glass">
+                        <div class="form-group">
+                            <label>Ad Banner URL</label>
+                            <input type="text" id="adBannerUrl" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label>Ad Link</label>
+                            <input type="text" id="adLinkUrl" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="adStatus">
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </div>
+                        <button class="btn-gold" id="saveAdBtn">Save Ad Settings</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="channelModal" class="modal hidden">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2 id="channelModalTitle">Add Channel</h2>
+                <button class="icon-btn close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="channelId">
+                <div class="form-group">
+                    <label>Channel Name</label>
+                    <input type="text" id="channelName" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="channelCategory">
+                        <!-- Categories injected via JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Logo URL</label>
+                    <input type="text" id="channelLogoUrl" required>
+                </div>
+                <div class="form-group">
+                    <label>Stream URL (.m3u8)</label>
+                    <input type="text" id="channelStreamUrl" required>
+                </div>
+                <div class="form-group">
+                    <label>Is Favorite (Default)</label>
+                    <select id="channelIsFavorite">
+                        <option value="false">No</option>
+                        <option value="true">Yes</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline close-modal">Cancel</button>
+                <button class="btn-gold" id="saveChannelBtn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="categoryModal" class="modal hidden">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2 id="categoryModalTitle">Add Category</h2>
+                <button class="icon-btn close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="categoryId">
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <input type="text" id="categoryName" required>
+                </div>
+                <div class="form-group">
+                    <label>Icon (Lucide Icon Name, e.g., 'tv')</label>
+                    <input type="text" id="categoryIcon" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline close-modal">Cancel</button>
+                <button class="btn-gold" id="saveCategoryBtn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="slideModal" class="modal hidden">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h2 id="slideModalTitle">Add Slide</h2>
+                <button class="icon-btn close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="slideId">
+                <div class="form-group">
+                    <label>Slide Title</label>
+                    <input type="text" id="slideTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" id="slideImageUrl" required>
+                </div>
+                <div class="form-group">
+                    <label>Link (Optional)</label>
+                    <input type="text" id="slideLink">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline close-modal">Cancel</button>
+                <button class="btn-gold" id="saveSlideBtn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./admin.js" defer></script>
+</body>
+</html>
